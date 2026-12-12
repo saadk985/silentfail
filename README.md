@@ -1,4 +1,4 @@
-# SilentFail
+# SilentFail v0.1
 
 Does the comparison recorded by DESeq2 match the comparison you asked for? This local demonstration checks one explicit bulk RNA-seq contrast against a separate intent file. See the [case](cases/bulk_rnaseq/SF-RNA-001/README.md), [scope](docs/ARCHITECTURE.md) and [implementation log](docs/IMPLEMENTATION_LOG.md).
 
