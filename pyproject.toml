@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools==83.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "silentfail"
+version = "0.1.0"
+description = "Local audit of declared and recorded DESeq2 comparisons"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.12,<3", "PyYAML>=6.0.3,<7"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.4,<10"]
+
+[project.scripts]
+silentfail = "silentfail.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: runs the pinned DESeq2 reproduction twice"]
+addopts = "--strict-markers"

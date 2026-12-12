@@ -1,0 +1,10 @@
+.git
+.venv
+environment/.r
+*.egg-info
+**/*.egg-info
+**/__pycache__
+.pytest_cache
+artifacts
+build
+dist

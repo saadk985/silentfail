@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "run_id": "simulated-unit-test-only",
+  "analysis_type": "bulk_rnaseq",
+  "method": "DESeq2",
+  "method_version": "1.46.0",
+  "execution_status": "COMPLETED",
+  "model_formula": "~ condition",
+  "comparison": {
+    "kind": "factor_contrast",
+    "factor": "condition",
+    "numerator": "treatment",
+    "denominator": "control"
+  },
+  "results_options": {
+    "alpha": 0.1,
+    "lfc_threshold": 0,
+    "alt_hypothesis": "greaterAbs",
+    "p_adjust_method": "BH",
+    "independent_filtering": true,
+    "cooks_cutoff": true,
+    "shrinkage": "none"
+  },
+  "result_artifact": {
+    "path": "results.tsv",
+    "sha256": "29ab5c4081bb2c22543f7ccfaa669cb8f731b58f977c28da9124f178b0c95e6b"
+  },
+  "supporting_artifacts": [
+    {"path": "session.txt", "role": "session_info", "sha256": "5dec753045465fb4d58105e423f031f7caaeba8d655335dd6f7f7c1285eec901"}
+  ]
+}

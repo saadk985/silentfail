@@ -1,0 +1,12 @@
+data_integrity: Identifiers, mapping and metadata consistency
+experimental_design: Experimental units, replication and blocking
+statistical_validity: Estimability, confounding and inference
+reference_compatibility: Assemblies, annotations and identifiers
+method_configuration: Method options, defaults and contrasts
+normalization: Input scale and transformations
+interpretation: Direction and reported claims
+machine_learning: Leakage and evaluation design
+reproducibility: Dependencies, artifacts and provenance
+visualization: Axes, filtering and labels
+biological_assumptions: Method applicability and biological inference
+pipeline_logic: Joins, caching and exclusions

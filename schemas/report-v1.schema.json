@@ -1,0 +1,479 @@
+{
+  "$defs": {
+    "Check": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "maxLength": 1024,
+          "pattern": "\\S",
+          "title": "Path",
+          "type": "string"
+        },
+        "role": {
+          "maxLength": 1024,
+          "pattern": "\\S",
+          "title": "Role",
+          "type": "string"
+        },
+        "expected_sha256": {
+          "pattern": "^[a-fA-F0-9]{64}$",
+          "title": "Expected Sha256",
+          "type": "string"
+        },
+        "actual_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[a-fA-F0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Actual Sha256"
+        },
+        "status": {
+          "enum": [
+            "MATCHED",
+            "MISSING",
+            "DIGEST_MISMATCH"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "role",
+        "expected_sha256",
+        "actual_sha256",
+        "status"
+      ],
+      "title": "Check",
+      "type": "object"
+    },
+    "Comparison": {
+      "additionalProperties": false,
+      "properties": {
+        "factor": {
+          "maxLength": 1024,
+          "pattern": "\\S",
+          "title": "Factor",
+          "type": "string"
+        },
+        "numerator": {
+          "maxLength": 1024,
+          "pattern": "\\S",
+          "title": "Numerator",
+          "type": "string"
+        },
+        "denominator": {
+          "maxLength": 1024,
+          "pattern": "\\S",
+          "title": "Denominator",
+          "type": "string"
+        }
+      },
+      "required": [
+        "factor",
+        "numerator",
+        "denominator"
+      ],
+      "title": "Comparison",
+      "type": "object"
+    },
+    "FactorContrast": {
+      "additionalProperties": false,
+      "properties": {
+        "factor": {
+          "maxLength": 1024,
+          "pattern": "\\S",
+          "title": "Factor",
+          "type": "string"
+        },
+        "numerator": {
+          "maxLength": 1024,
+          "pattern": "\\S",
+          "title": "Numerator",
+          "type": "string"
+        },
+        "denominator": {
+          "maxLength": 1024,
+          "pattern": "\\S",
+          "title": "Denominator",
+          "type": "string"
+        },
+        "kind": {
+          "const": "factor_contrast",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "factor",
+        "numerator",
+        "denominator",
+        "kind"
+      ],
+      "title": "FactorContrast",
+      "type": "object"
+    },
+    "Finding": {
+      "additionalProperties": false,
+      "properties": {
+        "rule_id": {
+          "const": "SF-RNA-001",
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "case_id": {
+          "const": "SF-RNA-001",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "rule_version": {
+          "const": "0.1.0",
+          "title": "Rule Version",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "WARNING",
+            "NOT_VERIFIED",
+            "NOT_APPLICABLE"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "reason_code": {
+          "enum": [
+            "OUT_OF_DOMAIN",
+            "EVIDENCE_MISSING",
+            "EXECUTION_INCOMPLETE",
+            "METHOD_MISMATCH",
+            "UNSUPPORTED_COMPARISON_FORM",
+            "UNSUPPORTED_MODEL",
+            "UNSUPPORTED_RESULT_TRANSFORM",
+            "ARTIFACT_MISSING",
+            "ARTIFACT_DIGEST_MISMATCH",
+            "INCONSISTENT_EVIDENCE",
+            "COMPARISON_MATCHES_INTENT",
+            "REVERSED_CONTRAST",
+            "COMPARISON_MISMATCH"
+          ],
+          "title": "Reason Code",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 1024,
+          "pattern": "\\S",
+          "title": "Title",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Observations"
+        },
+        "remediation": {
+          "title": "Remediation",
+          "type": "string"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "rule_id",
+        "case_id",
+        "rule_version",
+        "status",
+        "reason_code",
+        "title",
+        "message",
+        "evidence",
+        "remediation",
+        "limitations"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "Input": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+          "title": "Name",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[a-fA-F0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "sha256"
+      ],
+      "title": "Input",
+      "type": "object"
+    },
+    "Observations": {
+      "additionalProperties": false,
+      "properties": {
+        "intended": {
+          "$ref": "#/$defs/Comparison"
+        },
+        "executed": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FactorContrast"
+            },
+            {
+              "$ref": "#/$defs/Unsupported"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Executed"
+        },
+        "reported_comparison_description": {
+          "anyOf": [
+            {
+              "maxLength": 1024,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reported Comparison Description"
+        }
+      },
+      "required": [
+        "intended",
+        "executed",
+        "reported_comparison_description"
+      ],
+      "title": "Observations",
+      "type": "object"
+    },
+    "Unsupported": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "unsupported",
+          "title": "Kind",
+          "type": "string"
+        },
+        "form": {
+          "maxLength": 1024,
+          "pattern": "\\S",
+          "title": "Form",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "form"
+      ],
+      "title": "Unsupported",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "engine_version": {
+      "maxLength": 1024,
+      "pattern": "\\S",
+      "title": "Engine Version",
+      "type": "string"
+    },
+    "audit_timestamp": {
+      "maxLength": 1024,
+      "pattern": "\\S",
+      "title": "Audit Timestamp",
+      "type": "string"
+    },
+    "intent_sha256": {
+      "pattern": "^[a-fA-F0-9]{64}$",
+      "title": "Intent Sha256",
+      "type": "string"
+    },
+    "evidence_sha256": {
+      "anyOf": [
+        {
+          "pattern": "^[a-fA-F0-9]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Evidence Sha256"
+    },
+    "analysis_type": {
+      "maxLength": 1024,
+      "pattern": "\\S",
+      "title": "Analysis Type",
+      "type": "string"
+    },
+    "method": {
+      "maxLength": 1024,
+      "pattern": "\\S",
+      "title": "Method",
+      "type": "string"
+    },
+    "recorded_method_version": {
+      "anyOf": [
+        {
+          "maxLength": 1024,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Recorded Method Version"
+    },
+    "execution_status": {
+      "anyOf": [
+        {
+          "maxLength": 1024,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Execution Status"
+    },
+    "fit_id": {
+      "anyOf": [
+        {
+          "maxLength": 1024,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Fit Id"
+    },
+    "run_id": {
+      "anyOf": [
+        {
+          "maxLength": 1024,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Run Id"
+    },
+    "recorded_inputs": {
+      "items": {
+        "$ref": "#/$defs/Input"
+      },
+      "title": "Recorded Inputs",
+      "type": "array"
+    },
+    "artifact_verification": {
+      "items": {
+        "$ref": "#/$defs/Check"
+      },
+      "title": "Artifact Verification",
+      "type": "array"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/Finding"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "counts": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "propertyNames": {
+        "enum": [
+          "PASS",
+          "FAIL",
+          "WARNING",
+          "NOT_VERIFIED",
+          "NOT_APPLICABLE"
+        ]
+      },
+      "title": "Counts",
+      "type": "object"
+    },
+    "applied_rules": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Applied Rules",
+      "type": "array"
+    },
+    "coverage": {
+      "enum": [
+        "APPLICABLE",
+        "NO_APPLICABLE_CHECKS"
+      ],
+      "title": "Coverage",
+      "type": "string"
+    },
+    "exit_code": {
+      "enum": [
+        0,
+        1,
+        3
+      ],
+      "title": "Exit Code",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema_version",
+    "engine_version",
+    "audit_timestamp",
+    "intent_sha256",
+    "evidence_sha256",
+    "analysis_type",
+    "method",
+    "recorded_method_version",
+    "execution_status",
+    "fit_id",
+    "run_id",
+    "recorded_inputs",
+    "artifact_verification",
+    "findings",
+    "counts",
+    "applied_rules",
+    "coverage",
+    "exit_code"
+  ],
+  "title": "Report",
+  "type": "object"
+}

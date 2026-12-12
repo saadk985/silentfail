@@ -1,0 +1,30 @@
+name: Local audit checks
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.7'
+      - run: python -m pip install -r environment/python.lock
+      - run: python -m pip install --no-build-isolation -e '.[dev]'
+      - run: python -m pytest -q
+
+  integration:
+    runs-on: ubuntu-24.04
+    env:
+      SILENTFAIL_REQUIRE_INTEGRATION: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.7'
+      - run: python -m pip install -r environment/python.lock
+      - run: python -m pip install --no-build-isolation -e '.[dev]'
+      - run: '"$CONDA/bin/conda" create -y --prefix ./environment/.r --file environment/conda-linux-64.lock'
+      - run: python -m pytest -q -s integration

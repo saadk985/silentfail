@@ -1,0 +1,78 @@
+{
+  "$defs": {
+    "Comparison": {
+      "additionalProperties": false,
+      "properties": {
+        "factor": {
+          "maxLength": 1024,
+          "pattern": "\\S",
+          "title": "Factor",
+          "type": "string"
+        },
+        "numerator": {
+          "maxLength": 1024,
+          "pattern": "\\S",
+          "title": "Numerator",
+          "type": "string"
+        },
+        "denominator": {
+          "maxLength": 1024,
+          "pattern": "\\S",
+          "title": "Denominator",
+          "type": "string"
+        }
+      },
+      "required": [
+        "factor",
+        "numerator",
+        "denominator"
+      ],
+      "title": "Comparison",
+      "type": "object"
+    },
+    "Question": {
+      "additionalProperties": false,
+      "properties": {
+        "comparison": {
+          "$ref": "#/$defs/Comparison"
+        }
+      },
+      "required": [
+        "comparison"
+      ],
+      "title": "Question",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "analysis_type": {
+      "maxLength": 1024,
+      "pattern": "\\S",
+      "title": "Analysis Type",
+      "type": "string"
+    },
+    "method": {
+      "maxLength": 1024,
+      "pattern": "\\S",
+      "title": "Method",
+      "type": "string"
+    },
+    "research_question": {
+      "$ref": "#/$defs/Question"
+    }
+  },
+  "required": [
+    "schema_version",
+    "analysis_type",
+    "method",
+    "research_question"
+  ],
+  "title": "Intent",
+  "type": "object"
+}

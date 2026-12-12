@@ -1,0 +1,8 @@
+schema_version: "1.0"
+analysis_type: bulk_rnaseq
+method: DESeq2
+research_question:
+  comparison:
+    factor: condition
+    numerator: control
+    denominator: treatment

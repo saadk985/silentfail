@@ -1,0 +1,186 @@
+{
+  "$defs": {
+    "Criterion": {
+      "additionalProperties": false,
+      "properties": {
+        "subset": {
+          "maxLength": 1024,
+          "pattern": "\\S",
+          "title": "Subset",
+          "type": "string"
+        },
+        "truth_label": {
+          "const": "up",
+          "title": "Truth Label",
+          "type": "string"
+        },
+        "min_control_mean": {
+          "exclusiveMinimum": 0,
+          "title": "Min Control Mean",
+          "type": "number"
+        },
+        "min_true_log2_fc": {
+          "exclusiveMinimum": 0,
+          "title": "Min True Log2 Fc",
+          "type": "number"
+        },
+        "min_subset_size": {
+          "exclusiveMinimum": 0,
+          "title": "Min Subset Size",
+          "type": "integer"
+        },
+        "expectation": {
+          "maxLength": 1024,
+          "pattern": "\\S",
+          "title": "Expectation",
+          "type": "string"
+        },
+        "min_concordance": {
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Min Concordance",
+          "type": "number"
+        },
+        "min_informative": {
+          "exclusiveMinimum": 0,
+          "title": "Min Informative",
+          "type": "integer"
+        },
+        "near_zero": {
+          "exclusiveMinimum": 0,
+          "title": "Near Zero",
+          "type": "number"
+        },
+        "abs_tolerance": {
+          "exclusiveMinimum": 0,
+          "title": "Abs Tolerance",
+          "type": "number"
+        }
+      },
+      "required": [
+        "subset",
+        "truth_label",
+        "min_control_mean",
+        "min_true_log2_fc",
+        "min_subset_size",
+        "expectation",
+        "min_concordance",
+        "min_informative",
+        "near_zero",
+        "abs_tolerance"
+      ],
+      "title": "Criterion",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "maxLength": 1024,
+      "pattern": "\\S",
+      "title": "Id",
+      "type": "string"
+    },
+    "version": {
+      "maxLength": 1024,
+      "pattern": "\\S",
+      "title": "Version",
+      "type": "string"
+    },
+    "title": {
+      "maxLength": 1024,
+      "pattern": "\\S",
+      "title": "Title",
+      "type": "string"
+    },
+    "author": {
+      "maxLength": 1024,
+      "pattern": "\\S",
+      "title": "Author",
+      "type": "string"
+    },
+    "analysis_type": {
+      "maxLength": 1024,
+      "pattern": "\\S",
+      "title": "Analysis Type",
+      "type": "string"
+    },
+    "method": {
+      "maxLength": 1024,
+      "pattern": "\\S",
+      "title": "Method",
+      "type": "string"
+    },
+    "categories": {
+      "items": {
+        "maxLength": 1024,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Categories",
+      "type": "array"
+    },
+    "rule_class": {
+      "enum": [
+        "deterministic",
+        "conditional",
+        "heuristic",
+        "manual_review"
+      ],
+      "title": "Rule Class",
+      "type": "string"
+    },
+    "review_status": {
+      "enum": [
+        "draft",
+        "internally_reproduced",
+        "independently_reviewed",
+        "deprecated"
+      ],
+      "title": "Review Status",
+      "type": "string"
+    },
+    "required_evidence": {
+      "items": {
+        "maxLength": 1024,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Required Evidence",
+      "type": "array"
+    },
+    "pre_registered_criterion": {
+      "$ref": "#/$defs/Criterion"
+    },
+    "rule_id": {
+      "maxLength": 1024,
+      "pattern": "\\S",
+      "title": "Rule Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "version",
+    "title",
+    "author",
+    "analysis_type",
+    "method",
+    "categories",
+    "rule_class",
+    "review_status",
+    "required_evidence",
+    "pre_registered_criterion",
+    "rule_id"
+  ],
+  "title": "Case",
+  "type": "object"
+}

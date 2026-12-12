@@ -1,0 +1,358 @@
+{
+  "$defs": {
+    "Artifact": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "maxLength": 1024,
+          "pattern": "\\S",
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[a-fA-F0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "title": "Artifact",
+      "type": "object"
+    },
+    "FactorContrast": {
+      "additionalProperties": false,
+      "properties": {
+        "factor": {
+          "maxLength": 1024,
+          "pattern": "\\S",
+          "title": "Factor",
+          "type": "string"
+        },
+        "numerator": {
+          "maxLength": 1024,
+          "pattern": "\\S",
+          "title": "Numerator",
+          "type": "string"
+        },
+        "denominator": {
+          "maxLength": 1024,
+          "pattern": "\\S",
+          "title": "Denominator",
+          "type": "string"
+        },
+        "kind": {
+          "const": "factor_contrast",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "factor",
+        "numerator",
+        "denominator",
+        "kind"
+      ],
+      "title": "FactorContrast",
+      "type": "object"
+    },
+    "Input": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+          "title": "Name",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[a-fA-F0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "sha256"
+      ],
+      "title": "Input",
+      "type": "object"
+    },
+    "Options": {
+      "additionalProperties": false,
+      "properties": {
+        "alpha": {
+          "exclusiveMaximum": 1,
+          "exclusiveMinimum": 0,
+          "title": "Alpha",
+          "type": "number"
+        },
+        "lfc_threshold": {
+          "minimum": 0,
+          "title": "Lfc Threshold",
+          "type": "number"
+        },
+        "alt_hypothesis": {
+          "maxLength": 1024,
+          "pattern": "\\S",
+          "title": "Alt Hypothesis",
+          "type": "string"
+        },
+        "p_adjust_method": {
+          "maxLength": 1024,
+          "pattern": "\\S",
+          "title": "P Adjust Method",
+          "type": "string"
+        },
+        "independent_filtering": {
+          "title": "Independent Filtering",
+          "type": "boolean"
+        },
+        "cooks_cutoff": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "minimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Cooks Cutoff"
+        },
+        "shrinkage": {
+          "maxLength": 1024,
+          "pattern": "\\S",
+          "title": "Shrinkage",
+          "type": "string"
+        }
+      },
+      "required": [
+        "alpha",
+        "lfc_threshold",
+        "alt_hypothesis",
+        "p_adjust_method",
+        "independent_filtering",
+        "cooks_cutoff",
+        "shrinkage"
+      ],
+      "title": "Options",
+      "type": "object"
+    },
+    "Supporting": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "maxLength": 1024,
+          "pattern": "\\S",
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[a-fA-F0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "role": {
+          "maxLength": 1024,
+          "pattern": "\\S",
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "role"
+      ],
+      "title": "Supporting",
+      "type": "object"
+    },
+    "Unsupported": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "unsupported",
+          "title": "Kind",
+          "type": "string"
+        },
+        "form": {
+          "maxLength": 1024,
+          "pattern": "\\S",
+          "title": "Form",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "form"
+      ],
+      "title": "Unsupported",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "analysis_type": {
+      "maxLength": 1024,
+      "pattern": "\\S",
+      "title": "Analysis Type",
+      "type": "string"
+    },
+    "method": {
+      "maxLength": 1024,
+      "pattern": "\\S",
+      "title": "Method",
+      "type": "string"
+    },
+    "method_version": {
+      "maxLength": 1024,
+      "pattern": "\\S",
+      "title": "Method Version",
+      "type": "string"
+    },
+    "execution_status": {
+      "maxLength": 1024,
+      "pattern": "\\S",
+      "title": "Execution Status",
+      "type": "string"
+    },
+    "model_formula": {
+      "maxLength": 1024,
+      "pattern": "\\S",
+      "title": "Model Formula",
+      "type": "string"
+    },
+    "comparison": {
+      "anyOf": [
+        {
+          "discriminator": {
+            "mapping": {
+              "factor_contrast": "#/$defs/FactorContrast",
+              "unsupported": "#/$defs/Unsupported"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/FactorContrast"
+            },
+            {
+              "$ref": "#/$defs/Unsupported"
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Comparison"
+    },
+    "results_options": {
+      "$ref": "#/$defs/Options"
+    },
+    "result_artifact": {
+      "$ref": "#/$defs/Artifact"
+    },
+    "run_id": {
+      "anyOf": [
+        {
+          "maxLength": 1024,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Run Id"
+    },
+    "fit_id": {
+      "anyOf": [
+        {
+          "maxLength": 1024,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Fit Id"
+    },
+    "factor_levels": {
+      "anyOf": [
+        {
+          "patternProperties": {
+            "\\S": {
+              "items": {
+                "maxLength": 1024,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "propertyNames": {
+            "maxLength": 1024
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Factor Levels"
+    },
+    "reported_comparison_description": {
+      "anyOf": [
+        {
+          "maxLength": 1024,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reported Comparison Description"
+    },
+    "inputs": {
+      "items": {
+        "$ref": "#/$defs/Input"
+      },
+      "title": "Inputs",
+      "type": "array"
+    },
+    "supporting_artifacts": {
+      "items": {
+        "$ref": "#/$defs/Supporting"
+      },
+      "title": "Supporting Artifacts",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "analysis_type",
+    "method",
+    "method_version",
+    "execution_status",
+    "model_formula",
+    "comparison",
+    "results_options",
+    "result_artifact"
+  ],
+  "title": "Evidence",
+  "type": "object"
+}

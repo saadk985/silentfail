@@ -1,0 +1,27 @@
+schema_version: "1.0"
+id: SF-RNA-001
+version: "0.1.0"
+title: The Reversed Contrast
+author: SilentFail project (Codex-assisted implementation)
+analysis_type: bulk_rnaseq
+method: DESeq2
+categories: [method_configuration, interpretation]
+rule_class: deterministic
+review_status: internally_reproduced
+required_evidence:
+  - declared_factor_contrast
+  - executed_factor_contrast
+  - supported_model_context
+  - verified_result_artifact
+pre_registered_criterion:
+  subset: Treatment-up truth with a simulated control mean at or above the cutoff
+  truth_label: up
+  min_control_mean: 100
+  min_true_log2_fc: 2
+  min_subset_size: 15
+  expectation: Positive corrected and negative flawed log2 fold changes in the same genes
+  min_concordance: 0.90
+  min_informative: 50
+  near_zero: 1.0e-8
+  abs_tolerance: 1.0e-10
+rule_id: SF-RNA-001

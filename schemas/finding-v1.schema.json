@@ -1,0 +1,220 @@
+{
+  "$defs": {
+    "Comparison": {
+      "additionalProperties": false,
+      "properties": {
+        "factor": {
+          "maxLength": 1024,
+          "pattern": "\\S",
+          "title": "Factor",
+          "type": "string"
+        },
+        "numerator": {
+          "maxLength": 1024,
+          "pattern": "\\S",
+          "title": "Numerator",
+          "type": "string"
+        },
+        "denominator": {
+          "maxLength": 1024,
+          "pattern": "\\S",
+          "title": "Denominator",
+          "type": "string"
+        }
+      },
+      "required": [
+        "factor",
+        "numerator",
+        "denominator"
+      ],
+      "title": "Comparison",
+      "type": "object"
+    },
+    "FactorContrast": {
+      "additionalProperties": false,
+      "properties": {
+        "factor": {
+          "maxLength": 1024,
+          "pattern": "\\S",
+          "title": "Factor",
+          "type": "string"
+        },
+        "numerator": {
+          "maxLength": 1024,
+          "pattern": "\\S",
+          "title": "Numerator",
+          "type": "string"
+        },
+        "denominator": {
+          "maxLength": 1024,
+          "pattern": "\\S",
+          "title": "Denominator",
+          "type": "string"
+        },
+        "kind": {
+          "const": "factor_contrast",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "factor",
+        "numerator",
+        "denominator",
+        "kind"
+      ],
+      "title": "FactorContrast",
+      "type": "object"
+    },
+    "Observations": {
+      "additionalProperties": false,
+      "properties": {
+        "intended": {
+          "$ref": "#/$defs/Comparison"
+        },
+        "executed": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FactorContrast"
+            },
+            {
+              "$ref": "#/$defs/Unsupported"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Executed"
+        },
+        "reported_comparison_description": {
+          "anyOf": [
+            {
+              "maxLength": 1024,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reported Comparison Description"
+        }
+      },
+      "required": [
+        "intended",
+        "executed",
+        "reported_comparison_description"
+      ],
+      "title": "Observations",
+      "type": "object"
+    },
+    "Unsupported": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "unsupported",
+          "title": "Kind",
+          "type": "string"
+        },
+        "form": {
+          "maxLength": 1024,
+          "pattern": "\\S",
+          "title": "Form",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "form"
+      ],
+      "title": "Unsupported",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "rule_id": {
+      "const": "SF-RNA-001",
+      "title": "Rule Id",
+      "type": "string"
+    },
+    "case_id": {
+      "const": "SF-RNA-001",
+      "title": "Case Id",
+      "type": "string"
+    },
+    "rule_version": {
+      "const": "0.1.0",
+      "title": "Rule Version",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "WARNING",
+        "NOT_VERIFIED",
+        "NOT_APPLICABLE"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "reason_code": {
+      "enum": [
+        "OUT_OF_DOMAIN",
+        "EVIDENCE_MISSING",
+        "EXECUTION_INCOMPLETE",
+        "METHOD_MISMATCH",
+        "UNSUPPORTED_COMPARISON_FORM",
+        "UNSUPPORTED_MODEL",
+        "UNSUPPORTED_RESULT_TRANSFORM",
+        "ARTIFACT_MISSING",
+        "ARTIFACT_DIGEST_MISMATCH",
+        "INCONSISTENT_EVIDENCE",
+        "COMPARISON_MATCHES_INTENT",
+        "REVERSED_CONTRAST",
+        "COMPARISON_MISMATCH"
+      ],
+      "title": "Reason Code",
+      "type": "string"
+    },
+    "title": {
+      "maxLength": 1024,
+      "pattern": "\\S",
+      "title": "Title",
+      "type": "string"
+    },
+    "message": {
+      "title": "Message",
+      "type": "string"
+    },
+    "evidence": {
+      "$ref": "#/$defs/Observations"
+    },
+    "remediation": {
+      "title": "Remediation",
+      "type": "string"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "rule_id",
+    "case_id",
+    "rule_version",
+    "status",
+    "reason_code",
+    "title",
+    "message",
+    "evidence",
+    "remediation",
+    "limitations"
+  ],
+  "title": "Finding",
+  "type": "object"
+}
